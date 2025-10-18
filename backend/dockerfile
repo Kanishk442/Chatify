@@ -1,0 +1,16 @@
+FROM alpine:latest
+
+# Install CA certificates for SSL
+RUN apk add --no-cache ca-certificates
+
+# Copy PocketBase executable
+COPY pocketbase /usr/local/bin/pocketbase
+
+# Make it executable
+RUN chmod +x /usr/local/bin/pocketbase
+
+# Expose the port PocketBase runs on
+EXPOSE 8080
+
+# Start PocketBase
+CMD ["/usr/local/bin/pocketbase", "serve", "--http=0.0.0.0:8080"]
